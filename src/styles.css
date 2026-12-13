@@ -7,8 +7,15 @@
 
 @layer base {
   html {
-    scroll-padding-top: 5rem;
+    /* Clears the sticky header: two rows below lg, one row above. */
+    scroll-padding-top: 7rem;
     -webkit-text-size-adjust: 100%;
+  }
+
+  @media (min-width: 64rem) {
+    html {
+      scroll-padding-top: 4.5rem;
+    }
   }
 
   @media (prefers-reduced-motion: no-preference) {

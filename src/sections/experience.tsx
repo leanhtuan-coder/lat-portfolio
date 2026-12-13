@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Badge, Button, LayerCard, Tabs, Text } from "@cloudflare/kumo";
+import { Badge, Button, LayerCard, Tabs, Tooltip } from "@cloudflare/kumo";
 import { ImageIcon } from "@phosphor-icons/react";
 import { activities, education, experience, type TimelineEntry } from "../data";
 import { Section } from "../components/chrome";
@@ -52,45 +52,41 @@ export function Experience() {
 
 function TimelineRow({ entry }: { entry: TimelineEntry }) {
   const media = useMedia();
+  const subtitle = [entry.role, entry.period].filter(Boolean).join(" · ");
 
   return (
-    <li className="grid gap-x-6 gap-y-1 px-5 py-4 sm:grid-cols-[9.5rem_1fr]">
-      <Text variant="secondary" as="span">
-        <span className="tabular-nums">{entry.period}</span>
-      </Text>
+    <li className="grid gap-x-8 gap-y-1.5 px-5 py-4 sm:grid-cols-[8.5rem_minmax(0,1fr)]">
+      <span className="text-kumo-subtle tabular-nums sm:pt-px">{entry.period}</span>
       <div className="grid gap-1.5">
-        <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1">
-          <div className="grid gap-0.5">
-            <span className="flex flex-wrap items-center gap-2">
-              <Text variant="heading" as="h3">
-                {entry.title}
-              </Text>
-              {entry.current && <Badge variant="success" appearance="dot">Current</Badge>}
-            </span>
-            {entry.role && <Text bold>{entry.role}</Text>}
+        <div className="flex items-start justify-between gap-3">
+          <div className="grid min-w-0 gap-0.5">
+            <h3 className="flex flex-wrap items-center gap-x-2 gap-y-1 text-lg font-semibold text-kumo-strong">
+              {entry.title}
+              {entry.current && (
+                <Badge variant="success" appearance="dot">
+                  Current
+                </Badge>
+              )}
+            </h3>
+            {entry.role && <p className="font-medium text-kumo-default">{entry.role}</p>}
           </div>
           {entry.image && (
-            <Button
-              variant="ghost"
-              size="sm"
-              icon={<ImageIcon />}
-              onClick={() =>
-                media.open({
-                  title: entry.title,
-                  subtitle: [entry.role, entry.period].filter(Boolean).join(" · "),
-                  images: [entry.image!],
-                })
+            <Tooltip
+              content="View photo"
+              render={
+                <Button
+                  variant="ghost"
+                  shape="square"
+                  size="sm"
+                  icon={<ImageIcon />}
+                  aria-label={`View photo: ${entry.title}`}
+                  onClick={() => media.open({ title: entry.title, subtitle, images: [entry.image!] })}
+                />
               }
-            >
-              Photo
-            </Button>
+            />
           )}
         </div>
-        {entry.text && (
-          <Text variant="secondary">
-            <span className="leading-relaxed">{entry.text}</span>
-          </Text>
-        )}
+        {entry.text && <p className="max-w-3xl leading-relaxed text-kumo-subtle">{entry.text}</p>}
       </div>
     </li>
   );

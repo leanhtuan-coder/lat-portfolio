@@ -8,11 +8,11 @@ export function Skills() {
       <ul className="grid gap-4 md:grid-cols-2">
         {skillGroups.map((g) => (
           <li key={g.title}>
-            <LayerCard className="h-full">
+            <LayerCard className="flex h-full flex-col">
               <LayerCard.Secondary>
                 <h3>{g.title}</h3>
               </LayerCard.Secondary>
-              <LayerCard.Primary className="grid content-start gap-4 px-5 py-4">
+              <LayerCard.Primary className="grid flex-1 content-start gap-4 px-5 py-4">
                 {g.skills.map((s) => (
                   <Meter key={s.name} label={s.name} value={s.value} />
                 ))}

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { TooltipProvider, useTableOfContentsActiveId } from "@cloudflare/kumo";
 import { sections } from "./data";
-import { ProfileCard, SectionNav, SiteFooter, SiteHeader } from "./components/chrome";
+import { SiteFooter, SiteHeader, container } from "./components/chrome";
 import { MediaProvider } from "./components/media";
 import { About } from "./sections/about";
 import { Experience } from "./sections/experience";
@@ -32,22 +32,15 @@ export function App() {
         </a>
         <SiteHeader activeId={activeId} onSelect={selectSection} />
 
-        <div className="mx-auto grid max-w-6xl gap-8 px-4 pt-6 pb-16 sm:px-6 lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-12 lg:pt-10">
-          <aside className="grid content-start gap-6 lg:sticky lg:top-24 lg:max-h-[calc(100dvh-7rem)] lg:self-start lg:overflow-y-auto">
-            <ProfileCard />
-            <SectionNav activeId={activeId} onSelect={selectSection} />
-          </aside>
-
-          <main id="main" className="min-w-0">
-            <About />
-            <Experience />
-            <Projects />
-            <Skills />
-            <Recognition />
-            <Stories />
-            <Contact />
-          </main>
-        </div>
+        <main id="main" className={container}>
+          <About />
+          <Experience />
+          <Projects />
+          <Skills />
+          <Recognition />
+          <Stories />
+          <Contact />
+        </main>
 
         <SiteFooter />
       </MediaProvider>
